@@ -1,0 +1,8 @@
+fastf1>=3.6
+numpy
+pandas
+torch>=2.9
+scikit-learn
+streamlit>=1.50
+plotly
+requests
