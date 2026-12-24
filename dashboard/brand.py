@@ -19,7 +19,7 @@ def home():
         '<div class="copy">'
         f'{ui.LIGHTS}'
         '<h1>APEX</h1>'
-        '<p>FORMULA 1 Â· DATA INTELLIGENCE<br>'
+        '<p>FORMULA 1 · DATA INTELLIGENCE<br>'
         'EVERY LAP LEAVES A TRACE.</p>'
         '</div></div>'
     )
