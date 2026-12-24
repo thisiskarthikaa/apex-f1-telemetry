@@ -1,49 +1,69 @@
-# F1 Driver DNA
-Identify a Formula 1 driver from lap telemetry. See [METHODOLOGY.md](METHODOLOGY.md) for objective, architecture, experiments and limitations.
+# APEX — F1 Driver DNA 🏎️
 
-**Technologies:** Python, FastF1, NumPy, Pandas, PyTorch, scikit-learn, Streamlit, Plotly.
+APEX is a machine learning project that explores driver identification through Formula 1 telemetry. It uses real-world racing data to investigate whether differences in speed, throttle, braking, gear usage and engine RPM can help distinguish one driver from another.
 
-## Windows setup (PowerShell, in C:\Dev\f1-driver-dna)
-```powershell
-py -3.14 -m venv .venv
-Set-ExecutionPolicy -Scope Process RemoteSigned
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-# NVIDIA GPU build of PyTorch first (check the current command at pytorch.org)
-pip install torch --index-url https://download.pytorch.org/whl/cu126
-pip install -r requirements.txt pytest
-python -c "import torch; print(torch.cuda.is_available())"   # False = trains on CPU
-python -m pytest -q
-python scripts/fetch_assets.py     # photos + attribution
-python scripts/check_assets.py     # lists missing photos; check each is from 2024
-streamlit run app.py               # works before training; Ctrl+C to stop
-python scripts/download.py         # long; rerun if rate limited or interrupted
-python scripts/preprocess.py
-python scripts/train.py            # trains A-C and ablation, writes artifacts/
-python scripts/evaluate.py
-streamlit run app.py
-```
+A **1D Convolutional Neural Network (CNN)** is trained on processed lap telemetry to classify laps into 20 driver categories. The project combines time-series modelling, telemetry analysis and interactive visualization in a single platform.
 
-## GitHub
-```powershell
-git init
-git add .
-git commit -m "F1 Driver DNA"
-git branch -M main
-git remote add origin https://github.com/YOUR_NAME/f1-driver-dna.git
-git push -u origin main
-```
+## Features
 
-## Streamlit Community Cloud
-1. After training, `git add artifacts assets/images`, commit and push. Model files are small; `demo_laps.npz` holds a few held-out laps per driver so the site works without the full dataset.
-2. At share.streamlit.io create an app from the repo with main file `app.py`; choose Python 3.14 (or 3.12) in advanced settings.
-3. Check the FastF1 data terms before publishing telemetry. The project has not been deployed or verified online.
+- **Driver Identification** — Predicts the driver category associated with a lap's telemetry.
+- **Telemetry Lab** — Explores driving signals through interactive visualizations.
+- **Teammate Showdown** — Challenges the model to distinguish between teammates.
+- **Research Lab** — Provides model evaluation, confusion matrices, per-driver metrics, training history and feature ablation analysis.
 
-## Results
-Not yet available: run the pipeline, then copy the output of `evaluate.py` here.
+## Dataset & Model
 
-## Screenshots
-Add your own after running the app.
+| Component | Details |
+|---|---|
+| Data source | FastF1 |
+| Season | 2024 Formula 1 |
+| Processed data | 8,150 laps |
+| Input features | Speed, throttle, brake, gear and RPM |
+| Input shape | 5 channels × 200 time steps |
+| Architecture | 1D Convolutional Neural Network |
+| Framework | PyTorch |
+| Classification | 20 driver classes |
 
-## Acknowledgements
-FastF1 for data access; Wikimedia Commons photographers (credited beside each photo and in `assets/images/credits.json`).
+### Evaluation Strategy
+
+The dataset is divided chronologically by race rounds rather than randomly:
+
+- **Training:** Rounds 1–4
+- **Validation:** Round 5
+- **Testing:** Rounds 6–7
+
+This approach evaluates the model on later races, providing a more meaningful assessment of its ability to generalize across the season.
+
+## Technology Stack
+
+- **Programming:** Python, HTML, CSS
+- **Machine Learning:** PyTorch, scikit-learn
+- **Data Processing:** NumPy, Pandas
+- **Data Acquisition:** FastF1
+- **Visualization:** Plotly
+- **Web Application:** Streamlit
+- **Version Control:** Git, GitHub
+
+## Skills Demonstrated
+
+- Data acquisition and handling of real-world telemetry data
+- Data cleaning, preprocessing and feature engineering
+- Time-series data preparation and analysis
+- Deep learning and CNN model development
+- Multi-class classification
+- Model training, validation and testing
+- Model evaluation and performance analysis
+- Confusion matrix and feature ablation analysis
+- Interactive data visualization and dashboard development
+- Front-end styling and web application development
+- Experiment organization and version control
+
+## Limitations
+
+APEX is an experimental machine learning project, not a definitive driver identification system. Its predictions are limited to the driver classes represented in the training data. The model may also learn circuit-specific, seasonal or car-related patterns alongside individual driving characteristics.
+
+The results should therefore be interpreted as an exploration of telemetry-based classification, not proof of a unique driving signature.
+
+## Documentation
+
+For the complete experimental design, model architecture, preprocessing pipeline and evaluation methodology, see [METHODOLOGY.md](METHODOLOGY.md).
