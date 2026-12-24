@@ -1,5 +1,7 @@
 # APEX — F1 Driver DNA 🏎️
 
+[**Live Demo — APEX F1 Driver DNA**](https://apex-f1-telemetry.streamlit.app/)
+
 APEX is a machine learning project that explores driver identification through Formula 1 telemetry. It uses real-world racing data to investigate whether differences in speed, throttle, braking, gear usage and engine RPM can help distinguish one driver from another.
 
 A **1D Convolutional Neural Network (CNN)** is trained on processed lap telemetry to classify laps into 20 driver categories. The project combines time-series modelling, telemetry analysis and interactive visualization in a single platform.
